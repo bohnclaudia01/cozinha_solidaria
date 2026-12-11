@@ -149,17 +149,43 @@
     <div class="container">Cozinhas Solidárias</div>
   </footer>
 
-  <dialog class="modal" id="modal-cadastro" aria-labelledby="modal-cadastro-titulo">
-    <div class="modal-conteudo">
-      <h2 id="modal-cadastro-titulo">Cadastrar Cozinha</h2>
-      <p>O cadastro de novas cozinhas ainda não está disponível pelo site.</p>
-      <p>Se a sua cozinha já está cadastrada, acesse a área do gestor para acompanhar doações e estoque.</p>
-      <div class="modal-acoes">
-        <button type="button" class="btn btn-fantasma" data-fechar>Fechar</button>
-        <a href="login.html" class="btn btn-primario">Área do gestor</a>
-      </div>
-    </div>
-  </dialog>
+      <dialog class="modal" id="modal-cadastro" aria-labelledby="modal-cadastro-titulo">
+      <form class="modal-conteudo" id="form-nova-cozinha">
+        <h2 id="modal-cadastro-titulo">Cadastrar Cozinha</h2>
+        <div class="campo">
+          <label for="cad-nome">Nome da Cozinha</label>
+          <input type="text" id="cad-nome" placeholder="Ex: Cozinha Comunitária Esperança" required />
+        </div>
+        <div class="campo">
+          <label for="cad-bairro">Bairro</label>
+          <input type="text" id="cad-bairro" placeholder="Ex: Mathias Velho" required />
+        </div>
+        <div class="campo">
+          <label for="cad-cidade">Cidade</label>
+          <input type="text" id="cad-cidade" placeholder="Ex: Canoas" required />
+        </div>
+        <div class="campo">
+          <label for="cad-whatsapp">WhatsApp (com DDD)</label>
+          <input type="text" id="cad-whatsapp" placeholder="Ex: 51999990000" required />
+        </div>
+        <div class="campo">
+          <label for="cad-horarios">Dias e Horários de Atendimento</label>
+          <input type="text" id="cad-horarios" placeholder="Ex: Seg a Sex, 11h às 14h" required />
+        </div>
+        <div class="campo">
+          <label for="cad-email">E-mail do Gestor (para login)</label>
+          <input type="email" id="cad-email" placeholder="cozinha@email.com" required />
+        </div>
+        <div class="campo">
+          <label for="cad-senha">Senha de Acesso</label>
+          <input type="password" id="cad-senha" placeholder="Crie uma senha" required />
+        </div>
+        <div class="modal-acoes">
+          <button type="button" class="btn btn-fantasma" data-fechar>Fechar</button>
+          <button type="submit" class="btn btn-primario">Salvar Cozinha</button>
+        </div>
+      </form>
+    </dialog>
 
   <script src="js/api.js"></script>
   <script src="js/vitrine.js"></script>

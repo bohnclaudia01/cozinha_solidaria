@@ -278,6 +278,40 @@ el.modalCadastro.addEventListener('click', (evento) => {
   }
 });
 
+/* Cadastro de Nova Cozinha*/
+const formNovaCozinha = document.getElementById('form-nova-cozinha');
+if (formNovaCozinha) {
+  formNovaCozinha.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = formNovaCozinha.querySelector('button[type="submit"]');
+    definirCarregando(btn, true);
+
+    try {
+      await apiRequest('/cozinhas', {
+        method: 'POST',
+        body: {
+          nome: document.getElementById('cad-nome').value,
+          bairro: document.getElementById('cad-bairro').value,
+          cidade: document.getElementById('cad-cidade').value,
+          telefone_whatsapp: document.getElementById('cad-whatsapp').value,
+          dias_horarios: document.getElementById('cad-horarios').value,
+          email_gestor: document.getElementById('cad-email').value,
+          senha: document.getElementById('cad-senha').value,
+        },
+      });
+      document.getElementById('modal-cadastro').close();
+      formNovaCozinha.reset();
+      mostrarToast('Cozinha cadastrada com sucesso!', 'sucesso');
+      if (typeof carregarCozinhas === 'function') carregarCozinhas();
+    } catch (erro) {
+      mostrarToast(erro.message, 'erro');
+    } finally {
+      definirCarregando(btn, false);
+    }
+  });
+}
+
+
 /* ---------- Início ---------- */
 
 carregarNecessidades();

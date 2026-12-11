@@ -23,6 +23,40 @@ router.get('/cozinhas', async (req, res) => {
   }
 });
 
+// Cadastrar nova cozinha solidária
+router.post('/cozinhas', async (req, res) => {
+  try {
+    const { nome, bairro, cidade, telefone_whatsapp, dias_horarios, email_gestor, senha } = req.body;
+
+    if (!nome || !bairro || !cidade || !telefone_whatsapp || !dias_horarios || !email_gestor || !senha) {
+      return res.status(400).json({ erro: 'Preencha todos os campos obrigatórios.' });
+    }
+
+    const sql = `
+      INSERT INTO cozinhas (nome, bairro, cidade, telefone_whatsapp, dias_horarios, email_gestor, senha)
+      VALUES ($1, $2, $3, $4, $5, $6, $7)
+      RETURNING id, nome, bairro, cidade, email_gestor
+    `;
+    const { rows } = await pool.query(sql, [
+      nome.trim(),
+      bairro.trim(),
+      cidade.trim(),
+      telefone_whatsapp.trim(),
+      dias_horarios.trim(),
+      email_gestor.trim(),
+      senha
+    ]);
+
+    res.status(201).json({ mensagem: 'Cozinha cadastrada com sucesso!', cozinha: rows[0] });
+  } catch (err) {
+    if (err.code === '23505') {
+      return res.status(400).json({ erro: 'Este e-mail já está cadastrado para outra cozinha.' });
+    }
+    res.status(400).json({ erro: 'Erro ao cadastrar cozinha.', detalhe: err.message });
+  }
+});
+
+
 // 2. Listar insumos para o formulário de doação
 router.get('/insumos', async (req, res) => {
   try {
@@ -59,7 +93,7 @@ router.get('/necessidades', async (req, res) => {
   }
 });
 
-// 4. Indicadores de impacto social para o topo da Home
+// 4. Indicadores de impacto social para o topo da página
 router.get('/impacto', async (req, res) => {
   try {
     const cozinhasRes = await pool.query('SELECT COUNT(*) AS total FROM cozinhas');
